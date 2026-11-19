@@ -192,6 +192,7 @@ bottleneck; there were 0 INVALID in 230 agent runs.
 ## Docs
 
 **Start here**
+- [docs/DEMO_EXAMPLES.md](docs/DEMO_EXAMPLES.md): seven example tasks for the demo, with links to the runs in the dashboard.
 - [CHANGELOG.md](CHANGELOG.md): every change, with commits.
 
 **Design**
