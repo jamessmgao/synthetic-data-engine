@@ -70,8 +70,7 @@ optimizations as the highest leverage:
 
 **Result:** 0 of the first 16 tasks in band; about 60% of decided tasks at the end (46 accepted of
 77). Why the accepted tasks are hard:
-[docs/AGENT_FAILURE_ANALYSIS.md](docs/AGENT_FAILURE_ANALYSIS.md). Example tasks with links to the runs:
-[docs/archive/DEMO_EXAMPLES.md](docs/archive/DEMO_EXAMPLES.md).
+[docs/AGENT_FAILURE_ANALYSIS.md](docs/AGENT_FAILURE_ANALYSIS.md).
 
 ## What it does
 
@@ -159,8 +158,7 @@ POST /v1/tasks | /v1/batches
         └─ out of band at MAX_VERSIONS (8) ──► REJECTED exhausted
 ```
 
-The architecture diagram is [`docs/diagrams/synthetic-data-engine.excalidraw`](docs/diagrams/synthetic-data-engine.excalidraw);
-the original design spec is [`docs/archive/SPEC.md`](docs/archive/SPEC.md).
+The architecture diagram is [`docs/diagrams/synthetic-data-engine.excalidraw`](docs/diagrams/synthetic-data-engine.excalidraw).
 
 ## Services
 
@@ -240,12 +238,10 @@ bottleneck; there were 0 INVALID in 230 agent runs.
 ## Docs
 
 **Start here**
-- [docs/archive/DEMO_EXAMPLES.md](docs/archive/DEMO_EXAMPLES.md): seven example tasks, with links to the runs in the dashboard.
 - [CHANGELOG.md](CHANGELOG.md): every change, with commits.
 
 **Design**
 - [docs/PRD.md](docs/PRD.md): requirements, data model, API, the services-on-queues design, deep dives.
-- [docs/archive/SPEC.md](docs/archive/SPEC.md): the original implementation spec (historical; the PRD is current).
 - [docs/DURABILITY.md](docs/DURABILITY.md): every durability and recovery guarantee, with its code, test and limits.
 - [docs/WORKER_INTERFACE.md](docs/WORKER_INTERFACE.md): the job-function contract between the services and the task-building code.
 - [docs/ARCHITECTURE_REVIEW.md](docs/ARCHITECTURE_REVIEW.md): every review finding, with its resolution and commit.
@@ -276,5 +272,3 @@ bottleneck; there were 0 INVALID in 230 agent runs.
 - [docs/TESTING.md](docs/TESTING.md): the test suites, the e2e harness and the agent-mode scenarios.
 - [web/README.md](web/README.md): the dashboard (Overview, Batches, Tasks, Analytics).
 - [docs/TODO.md](docs/TODO.md): deferred work.
-
-**Archive** ([docs/archive/](docs/archive/)): early analyses kept for the record (`ANALYSIS.md`, `PILOT_RESULTS.md`, `LINKS.md`, `K3S_PLAN.md`, `K8S_PLAN.md`, `AGENT_MODE_DEPLOY.md`).
