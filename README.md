@@ -1,4 +1,4 @@
-# synthetic-data-engine
+# Agentic RL Environment Generation Platform
 
 A closed-loop synthetic data engine: agents build executable bug-worlds, author tasks from
 them, a pinned solver calibrates their difficulty, and a durable job scheduler runs the whole
