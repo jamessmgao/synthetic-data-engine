@@ -1,4 +1,4 @@
-# Agentic RL Environment Generation Platform
+# Agentic RL Task Generation Platform
 
 Creating high-quality software engineering environments for reinforcement learning is expensive.
 Each task needs a runnable codebase, a meaningful problem, and reliable tests that can tell a
