@@ -110,9 +110,11 @@ def test_family_weights_steer_the_spread(monkeypatch):
     monkeypatch.setitem(FAMILY_WEIGHTS, "performance_resources", 1.0)
     monkeypatch.setitem(FAMILY_WEIGHTS, "compilers_parsers", 3.0)
     existing = []
-    for i in range(80):
+    n = 10 * (len(FAMILIES) + 2)  # every family at weight 1 except one at 3: 10 each, 30 for that one
+    for i in range(n):
         existing.append(sample_spec_v2(existing, rng=random.Random(i)))
     counts = Counter(s["family"] for s in existing)
+    assert set(counts) == set(FAMILIES)
     assert counts["compilers_parsers"] == 30 and all(n == 10 for f, n in counts.items() if f != "compilers_parsers")
 
 
@@ -207,7 +209,7 @@ def test_batch_without_area_in_one_shot_mode_is_unchanged(client, backend):
 
 def test_batch_without_area_in_agent_mode_samples_the_whole_taxonomy(client, backend, agent_mode):
     specs = slots(backend, batch(client, count=12)["task_ids"])
-    assert {s["family"] for s in specs} == set(FAMILIES)  # 12 tasks, least-used: all six families
+    assert {s["family"] for s in specs} == set(FAMILIES)  # 12 tasks, least-used: every family
 
 
 def test_environments_spread_within_a_family_whatever_the_history():
@@ -395,3 +397,45 @@ def test_a_batch_over_a_list_of_areas_gives_each_task_its_own_family(client, bac
     body = batch(client, count=3, batch_id=f"p1-{n}", area=P1_FAMILIES, budget_usd=15)
     assert sorted(s["family"] for s in slots(backend, body["task_ids"])) == sorted(P1_FAMILIES)
     assert {first_job(backend, t)["type"] for t in body["task_ids"]} == {"world"}
+
+
+NEW_FAMILIES = ("security_isolation", "system_evolution_compatibility", "protocols_interoperability",
+                "low_level_resource_ownership")
+
+
+def test_every_family_is_complete_and_no_mechanism_is_in_two():
+    from generator.families import FAMILY_BRIEFS
+    from shared.taxonomy.taxonomy import ENVIRONMENT_IMAGES, domains_for
+    assert set(NEW_FAMILIES) <= set(FAMILIES)
+    names = [m for f in FAMILIES.values() for m in f.mechanisms]
+    assert len(names) == len(set(names))
+    for key, fam in FAMILIES.items():
+        assert fam.mechanisms and fam.verification and domains_for(key), key
+        assert set(fam.environments) <= set(ENVIRONMENT_IMAGES), key
+        assert set(FAMILY_BRIEFS[key]) >= {"title", "mechanisms", "lever", "world", "counterexample",
+                                           "scaffold", "dependent"}, key
+
+
+def test_a_seed_is_a_name_with_no_note():
+    from generator.families import mechanism_line
+    from shared.taxonomy import taxonomy
+    assert not hasattr(taxonomy, "MECHANISM_NOTES")
+    existing = []
+    for i in range(3 * len(FAMILIES)):
+        existing.append(sample_spec_v2(existing, rng=random.Random(i)))
+    assert all("mechanism_note" not in s for s in existing)
+    assert {s["family"] for s in existing} == set(FAMILIES)
+    # A spec stored before the notes were removed still renders, without its note.
+    line = mechanism_line({"mechanism": "write_skew", "mechanism_note": "two transactions each read"})
+    assert "write_skew" in line and "two transactions" not in line and "design the specific one" in line
+    assert mechanism_line({}) == ""
+
+
+def test_the_sampler_reaches_every_mechanism_of_a_new_family():
+    for key in NEW_FAMILIES:
+        existing = []
+        for i in range(len(FAMILIES[key].mechanisms) * len(FAMILIES[key].environments)):
+            existing.append(sample_spec_v2(existing, area=key, rng=random.Random(i)))
+        assert {s["mechanism"] for s in existing} == set(FAMILIES[key].mechanisms), key
+        assert {s["environment"] for s in existing} <= set(FAMILIES[key].environments)
+        assert {s["verification"] for s in existing} <= set(FAMILIES[key].verification)

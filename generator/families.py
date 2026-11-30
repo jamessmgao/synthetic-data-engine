@@ -163,6 +163,83 @@ FAMILY_BRIEFS: dict[str, dict[str, str]] = {
         "dependent": "the fix spans the producer and the consumer (or the compensation step), or a cache, "
                      "report or reconciliation job reads state that the buggy sequence leaves behind",
     },
+    "security_isolation": {
+        "title": "Security, authorization and isolation",
+        "mechanisms": "who may do what, on whose behalf and for how long: trust boundaries, authorization "
+                      "invariants, privilege that propagates through delegation, tenant isolation, policies "
+                      "that compose",
+        "lever": "an access decision that is right at each check and wrong across a sequence of them. The "
+                 "system enforces access control on the happy path; the defect is in how identity, "
+                 "permission state and earlier decisions interact, never a check missing from one endpoint",
+        "world": "e.g. a multi-tenant document or secrets service with roles, groups, delegation and "
+                 "sharing; an API gateway with scoped tokens and service-to-service calls; a job runner "
+                 "that acts on behalf of users",
+        "counterexample": "a scripted sequence of requests by named principals (with a permission or "
+                          "membership change between two of them where needed) after which a principal "
+                          "reads or changes something the policy forbids, or is refused something it allows",
+        "scaffold": "sde_repro.py for the request sequence, and sde_sched.py where the outcome depends on a "
+                    "change interleaved with a request",
+        "dependent": "the same decision is taken in more than one place (the API, a background worker, a "
+                     "cache, an export), so closing one path leaves another open, and a tighter check "
+                     "must not refuse what the policy allows",
+    },
+    "system_evolution_compatibility": {
+        "title": "System evolution and compatibility",
+        "mechanisms": "keeping behavior and stored data correct while the system changes: old and new "
+                      "versions running together, data written under an earlier schema or format, callers "
+                      "that depend on an existing contract",
+        "lever": "a change that is correct for new data and new callers and wrong for what already exists: "
+                 "records written before it, a client or node still on the old version, work that was in "
+                 "flight when it happened. Both versions are present in the world, and the difference "
+                 "shows only in state or traffic that crosses the version boundary",
+        "world": "e.g. a service with a versioned on-disk or database format and a migration step; two "
+                 "builds of a node or client that must interoperate during a rolling upgrade; a library "
+                 "with an API its callers already use",
+        "counterexample": "data or requests produced by the old version, then the change (a migration, an "
+                          "upgrade of one side, a refactoring), then an operation whose result differs from "
+                          "what the old behavior or the stated contract requires",
+        "scaffold": "sde_repro.py with old-version fixtures as the recorded input, and sde_fault.py for an "
+                    "interruption partway through a migration",
+        "dependent": "the fix must hold for old data, new data and data written halfway, or a reader, "
+                     "exporter or downstream consumer still expects the earlier shape",
+    },
+    "protocols_interoperability": {
+        "title": "Protocols and interoperability",
+        "mechanisms": "two parties that must agree on a conversation: a state machine on each end, messages "
+                      "that arrive split, merged, repeated or out of order, version negotiation, "
+                      "independent implementations of one specification",
+        "lever": "an exchange in which each side follows its own reading of the protocol and they still "
+                 "disagree. Parsing and the happy-path handshake work; the defect is in how protocol state "
+                 "carries across messages, connections or versions",
+        "world": "e.g. a framed binary or line protocol with a client and a server; a session layer with "
+                 "reconnect and resume; a codec with two implementations that must stay compatible; a "
+                 "windowed transfer with acknowledgements",
+        "counterexample": "a recorded byte stream or message sequence, with its chunking and any dropped or "
+                          "repeated message fixed, on which the implementation's state or output differs "
+                          "from the specification or from the reference peer",
+        "scaffold": "sde_repro.py replaying the recorded exchange against the reference, and sde_fault.py "
+                    "for a drop or disconnect at a named point",
+        "dependent": "both ends, or the encoder and the decoder, hold the same assumption, and a peer that "
+                     "is already deployed must keep working with the fixed side",
+    },
+    "low_level_resource_ownership": {
+        "title": "Low-level systems and resource ownership",
+        "mechanisms": "who owns a resource and for how long: memory and object lifetimes, acquisition and "
+                      "release on every path, aliasing, process and handle lifecycles, cleanup under "
+                      "cancellation or failure, behavior when a resource runs out",
+        "lever": "an ownership rule that holds on the main path and breaks on an uncommon one. The program "
+                 "is correct in ordinary runs; the defect shows only after a specific sequence, and "
+                 "detecting it takes a tool or a count, not a wrong output",
+        "world": "e.g. a connection or buffer pool, an arena or slab allocator, a supervisor that spawns "
+                 "and reaps worker processes, a file or socket cache with eviction, a streaming codec with "
+                 "caller-owned buffers",
+        "counterexample": "a fixed sequence of operations, including the failing or cancelled one, after "
+                          "which a sanitizer, a resource count or an invariant check reports the violation",
+        "scaffold": "sde_repro.py running the sequence under the checker (a sanitizer build, a descriptor "
+                    "or allocation count), and sde_fault.py for the failure or cancellation at a named point",
+        "dependent": "the resource is released on several paths, or a caller relies on the current "
+                     "ownership convention, so fixing one path double-releases or leaks on another",
+    },
 }
 
 
@@ -170,7 +247,7 @@ def brief_for(family: str | None) -> str:
     """The brief text for a family (a generic one if the family is unknown)."""
     b = FAMILY_BRIEFS.get(family or "")
     if b is None:
-        return ("Family: any of the six priority families. Pick the one the spec's mechanism fits best, "
+        return ("Family: any of the taxonomy's families. Pick the one the spec's mechanism fits best, "
                 "and build the world around an executable counterexample.")
     # Kept short: world.md states the scope, the fault rule and the scaffolds once.
     return (f"Family: {b['title']}.\n"
@@ -192,8 +269,11 @@ def domain_line(spec: dict) -> str:
 
 
 def mechanism_line(spec: dict) -> str:
-    """The "Mechanism: …" line, from the spec's mechanism_note (shared/taxonomy/taxonomy.py's MECHANISM_NOTES)."""
-    mechanism, note = spec.get("mechanism"), spec.get("mechanism_note")
+    """The "Mechanism: …" line: the mechanism's name only. It names the kind of problem; the world
+    author designs the specific one. (A spec stored before 2026-11-26 may carry a mechanism_note;
+    it is ignored.)"""
+    mechanism = spec.get("mechanism")
     if not mechanism:
         return ""
-    return f"**Mechanism: {mechanism}.** {note}" if note else f"**Mechanism: {mechanism}.**"
+    return (f"**Mechanism: {mechanism}.** This names the kind of problem only: design the specific one "
+            "yourself, for this system, and not the most familiar textbook instance of it.")

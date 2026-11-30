@@ -5,6 +5,30 @@ first commit. (docs/ITERATION_LOG.md uses UTC, 8 hours ahead.) The history was s
 2026-11-24: commit ids cited here and in docs/ are labels from the development history, not
 commits in this repository.
 
+## 2026-11-26, 1 PM PST: mechanism notes removed, four families added
+
+**What changed**
+- **No mechanism notes.** `MECHANISM_NOTES` is gone from `shared/taxonomy/taxonomy.py`, and a
+  spec no longer carries `mechanism_note`. The world prompt's mechanism line is the name plus
+  one sentence: it names the kind of problem, and the world author designs the specific one.
+  A spec stored earlier may still have the field; it is ignored.
+- **Ten families, 107 mechanism names** (six and 62 before). New: `security_isolation`,
+  `system_evolution_compatibility`, `protocols_interoperability` and
+  `low_level_resource_ownership`, each with its mechanisms, environments, verification methods
+  and a brief in `generator/families.py`.
+- **The plan** for the taxonomy is a comment at the top of `shared/taxonomy/taxonomy.py`.
+
+**Why**
+- Tasks seeded with a note were accepted no more often than tasks seeded with a name only
+  (22 of 34 against 24 of 41 decided), and landed in the band at their first version less
+  often. The notes did the inventing the model should do.
+- The six families left out large parts of software engineering.
+
+**Tradeoffs**
+- No real model call was made for this change: the yield of the four new families is unknown.
+- The briefs of the six earlier families still list specific patterns from the same period as
+  the notes. They were left as they are.
+
 ## 2026-11-25, 1 PM PST: new title, the accepted tasks, no archive
 
 **What changed**

@@ -80,7 +80,7 @@ The frontier is where everything is stated and solvable, but several of these ar
 | Compiler engineering | semantic equivalence, nonlocal dependencies, adversarial cases |
 | Security | adversarial reasoning, policy interactions, privilege boundaries |
 
-The six families the pipeline generates, with their current mechanisms, are in
+The families the pipeline generates (ten since 2026-11-26), with their current mechanisms, are in
 `shared/taxonomy/taxonomy.py` and [AUTHORING.md §3.2](AUTHORING.md).
 
 ## 3. Taxonomy of difficult problems
@@ -112,8 +112,8 @@ task type. These are potentially difficult families, not guarantees for any one 
 ## 4. The six priority families and their levers
 
 Each family's brief in `generator/families.py` states its lever, the kind of world, the
-counterexample, the scaffold and the dependent; every mechanism has a one-line defect pattern
-in `shared/taxonomy/taxonomy.py` `MECHANISM_NOTES`.
+counterexample, the scaffold and the dependent. A mechanism is a name only
+(`shared/taxonomy/taxonomy.py` `FAMILIES`): the world author designs the specific problem.
 
 1. **Distributed systems and concurrency.** Interacting guarantees, partial failures, races,
    recovery, temporal reasoning. **Lever:** a realistic execution sequence that defeats a

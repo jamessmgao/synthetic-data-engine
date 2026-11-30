@@ -166,7 +166,7 @@ def test_reseeding_picks_an_untried_mechanism_never_greedy_and_counts_variants_a
     # Every other mechanism was tried on this lineage: the one left is drawn; the domain is kept.
     assert spec["mechanism"] == "wraparound_boundary_in_sweep" and spec["family"] == "algorithmic_constraints"
     assert spec["domain"] == "calendar" and spec["taxonomy"]["domain"] == "calendar"
-    assert spec["mechanism_note"].startswith("an exact sweep")
+    assert "mechanism_note" not in spec  # the notes are gone: the name is the whole seed
     # A world from before domains gets no invented domain: its code fixes what the system is.
     old = submit.reseed_spec({"family": "algorithmic_constraints", "mechanism": "global_constraint_interaction",
                               "environment": "Python service", "_world": "w"}, [])

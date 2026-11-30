@@ -121,11 +121,13 @@ sde-task run /logs/artifacts/draft.json --as all    # oracle reward 1; nop 0; wr
 ## Taxonomy v2 (`shared/taxonomy/taxonomy.py`)
 
 A spec is `{family, mechanism, shape, environment, verification, dial, domain, domain_label,
-mechanism_note, seed?, design?}`. Six families (`FAMILIES`), each with its mechanisms,
+seed?, design?}`. Ten families (`FAMILIES`), each with its mechanisms,
 environments and verification methods (GET /v1/families lists them; the table is in
 docs/AUTHORING.md §3.2). `domain` is one of about 40 application domains (`APP_DOMAINS`;
-performance never draws `payment_ledger`), and `mechanism_note` (`MECHANISM_NOTES`) is the
-defect pattern the world author plants. Retired on 2026-11-18: `greedy_counterexample` and
+performance never draws `payment_ledger`). The mechanism is a name only: it says what kind of
+problem to build, and the world author designs the specific one (the per-mechanism notes were
+removed on 2026-11-26; a spec stored before then may still carry `mechanism_note`, which is
+ignored). Retired on 2026-11-18: `greedy_counterexample` and
 `optimality_required` (the honest guarantee names the fix), `scalability_wall` and
 `memory_bound` (generic). `shape_for(mechanism)` gives fix / implement / optimize /
 migrate (every performance mechanism is `optimize`); the dial is 1-3 (`DEFAULT_DIAL` 2). `legacy_view` gives the v1

@@ -9,6 +9,42 @@ Diversity: what each candidate is drafted from.
   {taxonomy, difficulty} view, so it works in either author mode.
 """
 
+# PLAN: where this taxonomy is going
+#
+# Today a seed is a family plus a mechanism name. The name points at a kind of problem and the
+# world author designs the specific one. The detailed mechanism notes were removed on
+# 2026-11-26: tasks seeded with a note were accepted no more often than name-only ones, and
+# the notes did the inventing that the model should do.
+#
+# A list of names is still a ceiling. The intended shape:
+# 1. Seed, what it is about (sampled): system domain, task type, one or two difficulty
+#    families. It gives diversity and stays fixed as solver models improve.
+# 2. Seed, how hard (sampled, numeric): depth (interacting problems or rules), size (code to
+#    search), distance (cause to symptom), length (steps in the change). It gives calibration,
+#    is turned up as models improve, and replaces the 1-3 dial. Every world today is about 400
+#    lines with one defect, which is why agents solve tasks by reading everything once.
+# 3. Derived by rule from the seed: verification method, language and runtime. Verification is
+#    a consequence of the task type and the difficulty, not an independent choice.
+# 4. Flavour (sampled): the application scenario, to keep the model off its default scenario.
+# 5. Recorded, never sampled: the mechanism the world author invented (a name and a one-line
+#    summary), the failure category, scope, the kind of change required, a similarity score
+#    against earlier tasks, and the pass rate per solver model. The mechanism library then
+#    grows from results, and sampling can favour seeds that yield in-band, novel tasks.
+#
+# Tasks need not be bug fixes. SHAPES has fix, implement, optimize and migrate, but only fix
+# and optimize are sampled today (shape_for). Making the shape part of the seed, and adding
+# task types that need their own verification design (refactoring, test generation, fault
+# diagnosis, integration), is the next step.
+#
+# Not buildable as a headless Docker task on one CPU, so not in FAMILIES: frontend rendering,
+# mobile and desktop, robotics and embedded hardware, GPU and media pipelines, and hard
+# real-time deadlines.
+#
+# Further out: stop planting a problem at all. Have a model build a system from a demanding
+# spec, then find the mistakes it actually made (fuzzing, a reference comparison, a model
+# checker) and make those the tasks.
+
+
 import random
 from collections import Counter
 from dataclasses import dataclass
@@ -137,6 +173,39 @@ FAMILIES: dict[str, Family] = {
          "protocol_wrong_state_accept", "saga_timeout_double_compensation", "wall_clock_ordering_skew"),
         ("Python service", "Go service"),
         ("state_machine_test", "fault_injection", "integration")),
+    "security_isolation": Family(
+        "Security, authorization and isolation",
+        ("trust_boundary_violation", "authorization_invariant", "privilege_propagation", "cross_tenant_isolation",
+         "confused_deputy", "identity_context_consistency", "policy_composition", "capability_lifecycle",
+         "information_flow_control", "security_under_concurrent_state_changes"),
+        ("Python service", "Go service", "Java application"),
+        ("security_regression", "authorization_matrix", "property_based", "adversarial_integration")),
+    "system_evolution_compatibility": Family(
+        "System evolution and compatibility",
+        ("backward_compatibility", "forward_compatibility", "mixed_version_operation", "schema_evolution",
+         "persistent_format_migration", "api_contract_preservation", "rolling_upgrade_correctness",
+         "migration_atomicity", "behavior_preserving_refactoring", "dependency_upgrade_semantics",
+         "incremental_migration", "cross_version_state_consistency"),
+        ("Python service", "Go service", "Java application", "PostgreSQL database"),
+        ("compatibility_matrix", "mixed_version_integration", "differential", "migration_roundtrip",
+         "invariant_check")),
+    "protocols_interoperability": Family(
+        "Protocols and interoperability",
+        ("protocol_state_machine", "message_framing", "partial_message_handling", "ordering_and_retransmission",
+         "protocol_version_negotiation", "serialization_compatibility", "cross_implementation_conformance",
+         "session_lifecycle", "flow_control", "protocol_error_recovery", "interoperability_under_partial_failure"),
+        ("Python service", "Go service", "C program", "Java application"),
+        ("protocol_conformance", "state_machine_test", "differential", "fault_injection",
+         "adversarial_integration")),
+    "low_level_resource_ownership": Family(
+        "Low-level systems and resource ownership",
+        ("memory_ownership", "object_lifetime", "resource_acquisition_release", "aliasing_and_mutability",
+         "process_lifecycle", "cancellation_and_cleanup", "memory_safety", "resource_exhaustion_recovery",
+         "concurrent_resource_access", "system_call_semantics", "buffer_and_boundary_correctness",
+         "reentrancy_and_lifetime"),
+        ("C program", "Go service", "Java application"),
+        ("sanitizer", "stress_test", "fault_injection", "resource_leak_check", "property_based",
+         "invariant_check")),
 }
 
 # --- application domains: WHAT system a world is (the user's package, 2026-11-18 23:30) --------
@@ -201,141 +270,13 @@ COMPILER_DOMAINS: dict[str, str] = {
 ALL_DOMAINS: dict[str, str] = {**APP_DOMAINS, **COMPILER_DOMAINS}
 
 
-# Per mechanism, the defect pattern as the world author plants it (world.md / world_variant.md
-# render it as "Mechanism: <name>: <note>"). Each one's honest guarantee doesn't name its fix:
-# the mechanisms whose did (greedy vs optimal: 4 leaks on 2026-11-18) are retired.
-MECHANISM_NOTES: dict[str, str] = {
-    # distributed_concurrency (L2): every textbook piece present and right on the happy path; the
-    # defect is an interaction on a failure path, never a missing piece.
-    "snapshot_dedup_skew": "the snapshot captures state at log index N but the dedup table at an earlier M; replay "
-                           "from N+1 misses requests committed between M and N, so a retry after a restart applies twice",
-    "fencing_check_granularity": "epochs/fencing tokens exist but are checked at the wrong point (on arrival, or once "
-                                 "per batch flush), so a deposed leader's in-flight write lands after the new leader's",
-    "lease_skew_direction": "lease expiry is measured from receipt by the holder but from send by the server; with "
-                            "bounded delay and clock drift both act as holder for a window (state only the bounds)",
-    "session_index_without_term": "read-your-writes compares a session's last write index with a follower's applied "
-                                  "index but ignores the term, so after a truncated divergent suffix a follower serves stale data",
-    "reconfig_quorum_early_switch": "during a membership change the commit quorum switches to the new configuration when "
-                                    "the change is appended, not committed; a failover to an old-config node loses an acked entry",
-    "tenant_key_dropped_on_replay": "the idempotency cache is keyed (tenant, request id) on the write path but rebuilt from "
-                                    "the log by request id only, so after a failover one tenant gets another's cached response",
-    "dedup_watermark_from_truncated_suffix": "a per-client dedup watermark is rebuilt from a log suffix later truncated, "
-                                             "so the client's retry is dropped as a duplicate yet answered ok: an acked write lost",
-    # algorithmic_constraints (L2): an exact algorithm already runs; the defect is inside it.
-    "incremental_dp_stale_predecessor": "an exact DP's incremental add/remove path refreshes the memo forward but not the "
-                                        "predecessor table of earlier items, so after some updates the result differs from a fresh plan",
-    "bound_inadmissible_with_group_cost": "an exact branch-and-bound's relaxation bound mis-charges a shared group cost, "
-                                          "so it underestimates and prunes the optimum on inputs where a group straddles the cut",
-    "shared_capacity_across_stages": "a multi-stage max-flow model gives a resource shared by two stages a full capacity "
-                                     "edge in each, so the plan over-allocates it when both stages draw from it",
-    "interval_tree_rotation_maxend_order": "an augmented balanced tree updates a rotated parent's max before its child's, "
-                                           "so after a double rotation a query skips a subtree that holds a match",
-    "tie_break_lost_on_incremental_update": "an exact optimizer's stated deterministic tie-break holds on a fresh plan but not "
-                                            "after incremental updates, which reconstruct an equally optimal different answer",
-    # algorithmic_constraints (L5): sizes rule out brute force (the reference checks the counterexample);
-    # the counterexample is a sequence or a structure, and a dependent relies on the API / output order.
-    "unsound_dominance_pruning": "label-setting / DP prunes a state dominated on two resources but ignores a third that "
-                                 "binds later (a cooldown, a budget); pruning is needed for the stated sizes",
-    "residual_not_cancelled_on_capacity_decrease": "incremental max-flow / matching trims flow locally after a capacity "
-                                                   "decrease instead of cancelling it in the residual graph; result infeasible or suboptimal",
-    "local_tiebreak_not_global_lexicographic": "the lexicographically smallest optimal plan is required, but reconstruction "
-                                               "picks the first optimal choice per state, locally smallest but not globally",
-    "state_key_omits_rare_component": "the DP state / memo key omits a component that matters only when a rare rule fires "
-                                      "(a precedence chain, a carried remainder), so two different states merge",
-    "wraparound_boundary_in_sweep": "an exact sweep / DP over circular time linearizes at an arbitrary cut, so a solution "
-                                    "crossing the cut is lost or double-counted",
-    "rollback_order_with_path_compression": "undoable union-find combines path compression with rollback, so undo restores "
-                                            "the wrong parents and later connectivity queries lie (an n log n bound is stated)",
-    # database_consistency (L3)
-    "phantom_range_check": "a range rule (no hour over 3 bookings) is guarded by locking the rows that already match, so "
-                           "inserts into an empty part of the range slip through; locking matching rows is the wrong fix",
-    "mvcc_gc_vs_long_reader": "cleanup drops versions older than now minus retention while a long export reads a snapshot, "
-                              "so the export mixes two points in time; a longer retention is the wrong fix",
-    "derived_state_rollback_drift": "a summary/counter table is updated outside the transaction or before a later failing "
-                                    "step, so it drifts on aborts; recompute-after-success or periodic reconcile are wrong",
-    "session_read_your_writes": "reads go to a lagging replica after the client's own write, while reads must keep working "
-                                "when the primary is down (so all-reads-to-primary is the wrong fix)",
-    # compilers_parsers (L3)
-    "error_recovery_state_leak": "panic-mode error recovery leaves parser state (an open scope, a pending declaration) that "
-                                 "changes the meaning of a later valid statement; every error must still be reported",
-    "constant_fold_semantics_mismatch": "constant folding uses host arithmetic while the runtime has 32-bit wraparound, "
-                                        "truncating division and float32, so results differ on edge values (*, <<, /, % too)",
-    "macro_hygiene_capture": "a temporary introduced by a macro expansion captures a user name, but only across nested or "
-                             "recursive expansions; a per-expansion gensym counter collides",
-    # cross_component_stateful (L3)
-    "cache_fill_race_divergence": "a read-miss cache fill races an update plus invalidate, so the cache stays stale forever; "
-                                  "a TTL or delete-before-write is the wrong fix",
-    "protocol_wrong_state_accept": "after a reconnect one component accepts a message only valid in a state the other reset "
-                                   "(prepare, ack, commit); a check in the one handler the counterexample hits is not enough",
-    # Reworked (L3, 2026-11-19): "add a per-delivery refunded marker" was the blind predictor's answer
-    # (aws-w8-l1-new-t04); the marker now already exists, in the wrong step, so that becomes the wrong fix.
-    "saga_timeout_double_compensation": "a step times out after succeeding and recovery replay compensates again; the "
-                                        "idempotency marker ALREADY exists and is checked, but is written in a different "
-                                        "step or transaction than the effect (after the external refund returns, keyed by "
-                                        "an id replay regenerates, or in another store); wrong fix: add another marker or "
-                                        "unique key; real fix: the marker in the effect's atomic step, keyed by the "
-                                        "durable delivery id",
-    "wall_clock_ordering_skew": "events are ordered by local wall clocks, so a skewed node reorders causally related "
-                                "writes and last-writer-wins drops a later update; clamping on the receiver only is wrong",
-    # performance_resources (L4): the guarantee is an outcome (same output under N s / M MB), never the technique.
-    "late_reference_retention": "a stream processor keeps every record in memory because a rare late correction may "
-                                "reference any earlier id; a window or LRU drops a referenced record; guarantee: same "
-                                "report, 6M records under M MB",
-    "coarse_invalidation_recompute": "an incremental build/view invalidates a whole tenant or file per edit; per-item keys "
-                                     "miss a transitive dependent, stale only after some edit orders; guarantee: equals a "
-                                     "from-scratch run, each edit under N ms",
-    "lsm_compaction_pathology": "compaction re-merges every run on each flush; a smarter merge drops tombstones early or "
-                                "orders versions by run, not sequence, so deleted keys return; guarantee: same reads after "
-                                "any put/delete/compact, fast",
-    "cross_boundary_quadratic": "two linear components compose to O(n^2) across an API (a cursor that re-seeks per next(), "
-                                "a per-element O(n) size()); caching it breaks snapshot reads under mutation; guarantee: "
-                                "same output, N records in N s",
-    "offset_pagination_rescan": "an export pages by offset through a repository, O(n^2); a keyset cursor on a non-unique "
-                                "sort key skips or repeats tied rows; guarantee: every row exactly once under concurrent "
-                                "writes, within N s",
-    "stampede_on_shared_miss": "an expired key makes every concurrent request recompute behind a cache layer; naive "
-                               "single-flight shares a failed result or merges keys across tenants; guarantee: K clients "
-                               "each correct within N s",
-    "hot_key_shard_skew": "one hot key serializes a sharded processor; splitting it across workers breaks per-key event "
-                          "order, wrong only under some interleavings; guarantee: same per-key final state, N events in "
-                          "N s with K workers",
-    "defensive_copy_churn": "every getter deep-copies a large snapshot, so allocation and GC dominate; dropping the copy "
-                            "aliases it and a caller's later mutation corrupts earlier readers; guarantee: same output "
-                            "under a heap cap, in N s",
-    "unbounded_queue_collapse": "a producer outruns its consumer with no backpressure; a bounded queue drops or deadlocks "
-                                "in a cyclic stage that also produces; guarantee: every accepted message processed exactly "
-                                "once within M MB",
-    # L4, 2026-11-19: aws-w7-l4-perf-c-t01 planted a durability bug (ack before any fsync), so "an acked
-    # write survives SIGKILL" named the fix (blind leak x3). The baseline is durable; the trap is the speedup.
-    "group_commit_durability": "the baseline fsyncs every record before its ack (durable, too slow); the obvious speedup "
-                               "batches records and acks a batch before its fsync, so a kill mid-batch loses acked writes; "
-                               "guarantee: W writes in N s, and an acked write survives SIGKILL, as today",
-    "adversarial_hash_degradation": "a custom hash table degrades with resize storms on the production key shape; the "
-                                    "standard map changes iteration order the report depends on; guarantee: same report "
-                                    "for production-shaped input in N s",
-    "lock_convoy_across_io": "a global lock is held across I/O or a slow callback; narrowing it breaks atomicity of a "
-                             "multi-field invariant; guarantee: K concurrent clients within N s, the cross-account total "
-                             "always exact",
-    "backtracking_in_tokenizer": "a tokenizer regex backtracks catastrophically on rare valid input; a rewritten pattern "
-                                 "changes longest-match or escape handling on edge inputs; guarantee: every input parses "
-                                 "identically, each in N ms",
-    "stable_tiebreak_parallel_merge": "a chunked or parallel rewrite merges partial results and loses the tie order a "
-                                      "downstream consumer depends on; guarantee: byte-identical output on every input, "
-                                      "within N s",
-    "reassociation_drift": "batching or vectorizing a float aggregation reorders additions, drifting past an "
-                           "exact-to-the-cent contract on adversarial magnitudes; guarantee: totals match the reference "
-                           "to the cent, in N s",
-}
-
 
 def describe(spec: dict) -> dict:
-    """The spec's human text for the world author: domain_label and mechanism_note (the generator
-    renders them as world.md's "Build a … system" and "Mechanism: …" lines)."""
+    """The spec's human text for the world author: domain_label (the generator renders it as
+    world.md's "Build a … system" line)."""
     out = {}
     if spec.get("domain"):
         out["domain_label"] = ALL_DOMAINS.get(spec["domain"], spec["domain"].replace("_", " "))
-    if MECHANISM_NOTES.get(spec.get("mechanism") or ""):
-        out["mechanism_note"] = MECHANISM_NOTES[spec["mechanism"]]
     return out
 
 
@@ -361,6 +302,10 @@ FAMILY_WEIGHTS: dict[str, float] = {
     "database_consistency": 1.0,
     "compilers_parsers": 1.0,
     "cross_component_stateful": 1.0,
+    "security_isolation": 1.0,
+    "system_evolution_compatibility": 1.0,
+    "protocols_interoperability": 1.0,
+    "low_level_resource_ownership": 1.0,
 }
 
 # The pinned base image (config/base_images.json) each environment is built on.

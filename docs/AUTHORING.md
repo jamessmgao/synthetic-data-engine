@@ -95,8 +95,7 @@ model call. It found the Harbor 0.26 artifacts-path bug (fixed in 6d231bb).
 ```json
 {"family": "performance_resources", "mechanism": "lsm_compaction_pathology", "shape": "optimize",
  "environment": "Java application", "verification": "differential", "dial": 3,
- "domain": "file_sync_client", "domain_label": "file sync client (local and remote replicas)",
- "mechanism_note": "compaction re-merges every run on each flush; …"}
+ "domain": "file_sync_client", "domain_label": "file sync client (local and remote replicas)"}
 ```
 
 - **Diversity** is spread over `(family, mechanism, environment)` and the application domain:
@@ -104,9 +103,9 @@ model call. It found the Harbor 0.26 artifacts-path bug (fixed in 6d231bb).
   the least-used values; environments spread within a family over the live window.
 - **Domains:** 40 application domains (`shared/taxonomy/taxonomy.py` `APP_DOMAINS`), plus compiler
   domains for `compilers_parsers`. Performance worlds never draw `payment_ledger`.
-- **`mechanism_note`** (`MECHANISM_NOTES`) is the defect pattern as the world author should
-  plant it, with the guarantee to state as an outcome; `world.md` and `world_variant.md`
-  render it.
+- **The mechanism is a name only.** `world.md` and `world_variant.md` render it with one
+  sentence: it names the kind of problem, and the world author designs the specific one. The
+  per-mechanism notes that used to describe the defect were removed on 2026-11-26.
 - Old `{taxonomy, difficulty}` specs stay valid for one-shot mode.
 
 **Batches by software area.** `POST /v1/batches` takes an optional `area` (one family or a
