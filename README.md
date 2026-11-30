@@ -16,8 +16,6 @@ The goal is a continuous supply of **diverse, verifiable tasks at the right diff
 Tasks should challenge the target model without being consistently impossible. They come out in
 the Harbor / Terminal-Bench 2 task format.
 
-
-
 **All documentation is indexed in [Docs](#docs) at the end of this README.**
 
 ## How it works
