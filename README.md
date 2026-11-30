@@ -1,4 +1,4 @@
-# Agentic RL Task Generation Platform
+# Agentic RL Environment Generation Platform
 
 Creating high-quality software engineering environments for reinforcement learning is expensive.
 Each task needs a runnable codebase, a meaningful problem, and reliable tests that can tell a
@@ -15,6 +15,8 @@ to fix. Some are performance or resource problems to solve without changing beha
 The goal is a continuous supply of **diverse, verifiable tasks at the right difficulty level**.
 Tasks should challenge the target model without being consistently impossible. They come out in
 the Harbor / Terminal-Bench 2 task format.
+
+![The workflow in three steps: generate a realistic world, author the task, calibrate its difficulty with agent attempts; agent feedback drives task revisions](docs/diagrams/generation-workflow.png)
 
 **All documentation is indexed in [Docs](#docs) at the end of this README.**
 
@@ -264,7 +266,7 @@ The full record of what was tried, and what each change did, is in
 - [docs/DURABILITY.md](docs/DURABILITY.md): every durability and recovery guarantee, with its code, test and limits.
 - [docs/WORKER_INTERFACE.md](docs/WORKER_INTERFACE.md): the job-function contract between the services and the task-building code.
 - [docs/ARCHITECTURE_REVIEW.md](docs/ARCHITECTURE_REVIEW.md): every review finding, with its resolution and commit.
-- [docs/diagrams/](docs/diagrams/): the architecture sketch and the Excalidraw diagrams.
+- [docs/diagrams/](docs/diagrams/): the workflow diagram, the architecture sketch and the Excalidraw diagrams.
 
 **Generating tasks**
 - [docs/AUTHORING.md](docs/AUTHORING.md): world-first agent authoring as built: job types, contracts, mutations, variants, reused worlds.
