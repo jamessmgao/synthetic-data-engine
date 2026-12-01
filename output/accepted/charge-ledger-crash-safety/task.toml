@@ -1,0 +1,51 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/charge-ledger-crash-safety"
+description = "Fix crash-safe charge settlement so wallet balances always equal applied ledger entries and never exceed account limits."
+keywords = [ "crash_safety", "fault_injection", "isolation_anomaly", "sqlite",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "database_consistency"
+tags = [ "isolation_anomaly", "fault_injection", "sqlite", "crash_safety",]
+expert_time_estimate_min = 10.0
+junior_time_estimate_min = 30.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-w2-l4-t02-v3-repair2"
+model = "z-ai/glm-5.1"
+origin = "repair"
+parent_bundle_sha256 = "076b6fd0064a8a0353dda25a9c0d094af54851a402f89793478e816b81bde8af"
+prompt_sha256 = "374d8c03ff5b9458f7c9285fd8b022b1152de529546f3ba7d3b9e702c80d5a7a"
+shape = "fix"
+world_sha256 = "9f0b11076af4855d391c6639186cd7b0edf3927f4202dac25ecc852de1f8ff84"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

@@ -1,0 +1,51 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/replicated-ledger-recovery"
+description = "Fix a replicated ledger that loses committed entries after failover recovery."
+keywords = [ "go", "linearizability", "recovery", "replication",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "distributed-systems"
+tags = [ "go", "replication", "recovery", "linearizability",]
+expert_time_estimate_min = 15.0
+junior_time_estimate_min = 45.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-w1-l3-t03-v1-repair1"
+model = "z-ai/glm-5.1"
+origin = "repair"
+parent_bundle_sha256 = "45c9a363d62f7388652966d9d894af22f849ea3e152f465cbf0ce336252e722a"
+prompt_sha256 = "8f506d47ae92ceab1856a553609836e2e22ce9422743184afe258a8db5432156"
+shape = "fix"
+world_sha256 = "a21d8b6265e2248a18ccfeb7c333491a1f648242d8841a798bdee3f1fd73ca1d"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

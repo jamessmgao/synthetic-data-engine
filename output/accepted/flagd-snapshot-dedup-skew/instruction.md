@@ -1,0 +1,3 @@
+The flagd service sometimes double-counts a retried request after it is restarted from a snapshot. A request ID that already incremented a flag increments it again on retry instead of returning the already-committed value. This can happen after the service is killed and restarted from a snapshot.
+
+After the fix, every request ID must increment its flag value at most once, even if the service is killed and restarted. A retried request must return the current flag value without changing it. The total for each flag must be the sum of the values committed by each distinct request ID, with no duplicate applications. The service must also keep at most 8 request-ID records in memory and at most 8 request-ID records in a snapshot file at all times.

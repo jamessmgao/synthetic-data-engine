@@ -10,7 +10,7 @@ import { jobTypeLabel } from "@/components/jobs-table";
 import { RunningNow } from "@/components/running-board";
 import { QueryState, Stat } from "@/components/status";
 import { ApiError, useApi } from "@/lib/api";
-import { duration, pct, usd } from "@/lib/format";
+import { duration, pct } from "@/lib/format";
 import type { BatchSummary, JobStatus, Queue, Report } from "@/lib/types";
 
 // The pipeline's job types in flow order (README "The flow").
@@ -37,7 +37,7 @@ export default function Overview() {
 
       {!noTasks && <QueryState error={report.error} isLoading={report.isLoading} />}
       {r && (
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
           <Stat label="Tasks" value={r.candidates} hint={`${r.in_progress} in progress`} />
           <Stat label="Accepted" value={r.accepted_total} hint={`${r.accepted_v1} at v1`} />
           <Stat
@@ -46,7 +46,6 @@ export default function Overview() {
             hint={Object.entries(r.rejected).map(([k, v]) => `${v} ${k}`).join(", ") || "none"}
           />
           <Stat label="Learnable rate" value={pct(r.yield.learnable_rate)} hint="accepted / finished" />
-          <Stat label="Cost" value={usd(r.cost_usd.total)} hint={`${usd(r.cost_usd.per_accepted)} per accepted`} />
           <Stat label="Agent runs" value={r.valid_rollouts} hint={`${r.invalid_rollouts} invalid · ${duration(r.wall_clock_s)} wall`} />
         </div>
       )}

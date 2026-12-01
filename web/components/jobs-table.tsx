@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { StatusBadge } from "@/components/status";
-import { between, duration, localTime, usd } from "@/lib/format";
+import { between, duration, localTime } from "@/lib/format";
 import type { Job } from "@/lib/types";
 
 // Display names for the API's job types ("rollout" is an agent run, "create" authors the task, "analyze" analyzes the trajectories).
@@ -31,7 +31,6 @@ export function JobsTable({ jobs, showTask = false, empty = "No jobs." }: { jobs
           <TableHead>Outcome</TableHead>
           <TableHead>Started</TableHead>
           <TableHead className="text-right">Ran</TableHead>
-          <TableHead className="text-right">Cost</TableHead>
           <TableHead>Worker</TableHead>
           <TableHead>Files</TableHead>
         </TableRow>
@@ -63,7 +62,6 @@ export function JobsTable({ jobs, showTask = false, empty = "No jobs." }: { jobs
             </TableCell>
             <TableCell className="text-muted-foreground">{localTime(j.started_at)}</TableCell>
             <TableCell className="text-right tabular-nums">{duration(between(j.started_at, j.finished_at))}</TableCell>
-            <TableCell className="text-right tabular-nums">{usd(j.cost_usd)}</TableCell>
             <TableCell className="max-w-40 truncate font-mono text-xs text-muted-foreground" title={j.lease_owner ?? ""}>
               {j.lease_owner ?? "—"}
             </TableCell>

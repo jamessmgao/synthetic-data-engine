@@ -8,7 +8,7 @@ import { JobsTable } from "@/components/jobs-table";
 import { LeakReviewPanel } from "@/components/leak-review";
 import { PassPattern, QueryState, StatusBadge } from "@/components/status";
 import { useApi } from "@/lib/api";
-import { duration, localTime, usd } from "@/lib/format";
+import { duration, localTime } from "@/lib/format";
 import type { AgentRun, Gate, TaskDetail, Version } from "@/lib/types";
 
 export default function TaskPage() {
@@ -33,7 +33,7 @@ export default function TaskPage() {
               <div className="flex flex-wrap items-center gap-3">
                 <StatusBadge value={d.task.status} />
                 {d.dev && (
-                  <Badge variant="secondary" title="Mock run (recorded cost 0): left out of reports by default">
+                  <Badge variant="secondary" title="Mock run: left out of reports by default">
                     dev
                   </Badge>
                 )}
@@ -41,7 +41,6 @@ export default function TaskPage() {
               </div>
               <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">
                 <span>stage <span className="font-mono text-foreground">{d.task.stage}</span></span>
-                <span>cost <span className="text-foreground">{usd(d.cost_usd)}</span></span>
                 <span>created {localTime(d.task.created_at)}</span>
                 <span>updated {localTime(d.task.updated_at)}</span>
               </div>
@@ -109,7 +108,6 @@ function VersionCard({ v, agentRuns, accepted }: { v: Version; agentRuns: AgentR
           <StatusBadge value={v.state} />
           {accepted && <Badge variant="success">accepted</Badge>}
           <PassPattern pattern={v.pass_pattern} />
-          <span className="text-sm font-normal text-muted-foreground">{usd(v.cost_usd)}</span>
         </CardTitle>
         <CardDescription className="flex flex-wrap gap-x-4 gap-y-1">
           <span>origin: {v.origin ?? "—"}{v.operator && ` · ${v.operator}`}</span>
@@ -230,7 +228,6 @@ function AgentRunRow({ r }: { r: AgentRun }) {
         {m && (
           <div className="flex flex-wrap gap-x-4 text-xs text-muted-foreground">
             <span>tokens in {m.input_tokens ?? "—"} / out {m.output_tokens ?? "—"}</span>
-            <span>cost {usd(r.cost_usd, 3)}</span>
             {m.files_modified && <span>files modified: {m.files_modified.join(", ") || "none"}</span>}
           </div>
         )}

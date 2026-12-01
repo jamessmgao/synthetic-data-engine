@@ -1,0 +1,51 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/warehouse-pick-capacity"
+description = "Fix a SQLite warehouse picking service so dock-hour pick capacity and staging invariants hold under all operations, concurrency, and restarts."
+keywords = [ "database_consistency", "phantom_range_check", "sqlite", "warehouse_inventory",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "database_consistency"
+tags = [ "database_consistency", "phantom_range_check", "sqlite", "warehouse_inventory",]
+expert_time_estimate_min = 10.0
+junior_time_estimate_min = 20.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-w7-l3-new-t04-v1-repair1"
+model = "z-ai/glm-5.1"
+origin = "repair"
+parent_bundle_sha256 = "546b43e828f0a0e8b3218eb116a4d296410880faa1aaf331d7c38a96e85927fe"
+prompt_sha256 = "760bdcae52ab70ec5330ef3bf6eaef2e266acd8a7bfebdbc6258c05b2ad2b607"
+shape = "fix"
+world_sha256 = "056b2db51e809857e6cb594c1bf40d60ea0fb2b1837d4549f9437ba6a77cca86"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

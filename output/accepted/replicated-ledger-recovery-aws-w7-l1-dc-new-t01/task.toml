@@ -1,0 +1,50 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/replicated-ledger-recovery"
+description = "Fix a replicated ledger so retried requests survive process restarts without double debiting or duplicate log entries."
+keywords = [ "distributed-systems", "partial-failure", "python", "recovery", "replicated-log",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "distributed-systems"
+tags = [ "distributed-systems", "partial-failure", "recovery", "replicated-log", "python",]
+expert_time_estimate_min = 25.0
+junior_time_estimate_min = 55.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-w7-l1-dc-new-t01-v1-create"
+model = "z-ai/glm-5.1"
+origin = "initial"
+prompt_sha256 = "7bca587359f7b1dcaf979585f7288dd5ca57e29e684baadb1dfc2ef50a3c30f3"
+shape = "fix"
+world_sha256 = "7593970cda8804b31f36dfa704d4ee5ed3a061884b8bc742eb63770106ab85e6"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

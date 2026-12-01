@@ -1,0 +1,50 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/stateful-template-snapshot-edit"
+description = "Fix incremental template editing so edited templates render their new expressions while snapshots preserve their captured definitions."
+keywords = [ "go", "parser", "stateful", "templates",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "compilers-parsers"
+tags = [ "go", "parser", "stateful", "templates",]
+expert_time_estimate_min = 20.0
+junior_time_estimate_min = 45.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-w1-l4-t05-v2-create"
+model = "z-ai/glm-5.1"
+origin = "initial"
+prompt_sha256 = "6cc70a9ae11173a8765eba6906823443753d45ed58a2b6b81a242fe3b13e780b"
+shape = "fix"
+world_sha256 = "b0f71ecc69f5d28506bbd2c36cfdde1a3cb6be794b897e9f71c7d521bb5463cf"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

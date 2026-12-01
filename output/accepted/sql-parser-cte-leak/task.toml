@@ -1,0 +1,51 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/sql-parser-cte-leak"
+description = "Fix CTE binding leak from malformed WITH statements in a SQL parser."
+keywords = [ "cte", "error-recovery", "parser", "sql",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "compilers-parsers"
+tags = [ "sql", "parser", "error-recovery", "cte",]
+expert_time_estimate_min = 10.0
+junior_time_estimate_min = 25.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-w7-l3-new-t01-v1-repair2"
+model = "z-ai/glm-5.1"
+origin = "repair"
+parent_bundle_sha256 = "736a5b0529dc478d9a707bb0073dce74d8d0fc436d8020f272a25a3476525f50"
+prompt_sha256 = "b4adf8225c80aec2d90c82bf1dfc74c77cb55c8a3e9691dd79a6ed06219b469c"
+shape = "fix"
+world_sha256 = "5964c60f073bd30570504900234fc052e908fd9be99d3318859f8525eb47b542"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

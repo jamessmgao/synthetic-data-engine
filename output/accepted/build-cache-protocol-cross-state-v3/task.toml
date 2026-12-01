@@ -1,0 +1,50 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/build-cache-protocol-cross-state-v3"
+description = "Fix a stateful build cache protocol so cached digests stay current and retry completes interrupted builds after source changes and reconnects."
+keywords = [ "build-cache", "concurrency", "go", "protocol", "state",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "distributed-systems"
+tags = [ "go", "build-cache", "protocol", "state", "concurrency",]
+expert_time_estimate_min = 30.0
+junior_time_estimate_min = 60.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-w9-l1-new-t03-v3-create"
+model = "z-ai/glm-5.1"
+origin = "initial"
+prompt_sha256 = "af7b198e1ac8285b4c70c8ce235058aa35c263b0c8ba4cda9e55794cbf2473b8"
+shape = "fix"
+world_sha256 = "f50452ca5b29f228a26ae4f7bc0d4b7904eeaef7280cb495998bd3d9ea540303"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

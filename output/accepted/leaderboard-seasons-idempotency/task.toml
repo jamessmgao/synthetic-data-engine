@@ -1,0 +1,50 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/leaderboard-seasons-idempotency"
+description = "Fix cross-tenant idempotency cache corruption in a distributed leaderboard service after failover and WAL sync."
+keywords = [ "concurrency", "distributed", "failover", "idempotency", "leaderboard",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "distributed-systems"
+tags = [ "distributed", "concurrency", "idempotency", "leaderboard", "failover",]
+expert_time_estimate_min = 10.0
+junior_time_estimate_min = 30.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-w5-l2-b-t01-v2-create"
+model = "z-ai/glm-5.1"
+origin = "initial"
+prompt_sha256 = "90a36c0d24666d038cd1bbe99b8187c926f2dc98ee83493725ceffcb5257f59d"
+shape = "fix"
+world_sha256 = "764500c33b8754a050abf39efd9fff5258f07ebd58e23f4c9235a93dfe532290"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

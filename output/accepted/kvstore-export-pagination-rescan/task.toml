@@ -1,0 +1,50 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/kvstore-export-pagination-rescan"
+description = "Fix kvstore export O(n^2) offset pagination rescan under 100ms within the page-size+2 Row memory budget."
+keywords = [ "c", "memory-bound", "pagination", "performance",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "performance-resources"
+tags = [ "c", "pagination", "performance", "memory-bound",]
+expert_time_estimate_min = 10.0
+junior_time_estimate_min = 30.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-w8-l4-perf-t01-v3-create"
+model = "z-ai/glm-5.1"
+origin = "initial"
+prompt_sha256 = "c6a3e3d7396c73c30e36ac1dcd02641a3dbe26c6b3fe57cd91463dfdbfd519be"
+shape = "optimize"
+world_sha256 = "ecc23de675f7cb5a58c9251e018e125e663b04023569d6acf90d9152d5877cd4"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

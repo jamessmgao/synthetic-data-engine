@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { PassPattern, StatusBadge } from "@/components/status";
 import { Badge } from "@/components/ui/badge";
-import { ago, usd } from "@/lib/format";
+import { ago } from "@/lib/format";
 import type { TaskSummary, VersionSummary } from "@/lib/types";
 
 // How each version was made, in the History column.
@@ -33,7 +33,6 @@ export function TasksTable({ tasks }: { tasks: TaskSummary[] }) {
           <TableHead className="text-right">Version</TableHead>
           <TableHead>Agent runs</TableHead>
           {history && <TableHead>History</TableHead>}
-          <TableHead className="text-right">Cost</TableHead>
           <TableHead>Created</TableHead>
         </TableRow>
       </TableHeader>
@@ -45,7 +44,7 @@ export function TasksTable({ tasks }: { tasks: TaskSummary[] }) {
                 <div className="font-mono text-xs">
                   {t.id}
                   {t.dev && (
-                    <Badge variant="secondary" className="ml-1.5 align-middle" title="Mock run (recorded cost 0): left out of reports by default">
+                    <Badge variant="secondary" className="ml-1.5 align-middle" title="Mock run: left out of reports by default">
                       dev
                     </Badge>
                   )}
@@ -73,7 +72,6 @@ export function TasksTable({ tasks }: { tasks: TaskSummary[] }) {
                 {t.versions?.length ? versionHistory(t.versions) : "—"}
               </TableCell>
             )}
-            <TableCell className="text-right tabular-nums">{usd(t.cost_usd)}</TableCell>
             <TableCell className="text-muted-foreground">{ago(t.created_at)}</TableCell>
           </TableRow>
         ))}

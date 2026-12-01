@@ -1,0 +1,50 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/timeline-merger-memory"
+description = "Fix the timeline merger to respect memory budgets while preserving group-size tie-breaking."
+keywords = [ "memory", "optimization", "python",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "performance-resources"
+tags = [ "memory", "python", "optimization",]
+expert_time_estimate_min = 10.0
+junior_time_estimate_min = 25.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-w1-l5-t01-v1-create"
+model = "z-ai/glm-5.1"
+origin = "initial"
+prompt_sha256 = "716fe65a50b21137cbafda99de60dba1c0729c66f94621b95d59f6378716d76a"
+shape = "optimize"
+world_sha256 = "6b4ace0ae578d0eac03feeacf9093193cde4de5f979d1813f68b55ddeacbda95"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

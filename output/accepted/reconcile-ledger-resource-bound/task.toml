@@ -1,0 +1,51 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/reconcile-ledger-resource-bound"
+description = "Optimize a C ledger reconciliation command so large streamed workloads finish correctly within production resource limits."
+keywords = [ "c", "concurrency", "memory-bound", "optimization", "streams",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "performance-resources"
+tags = [ "c", "memory-bound", "streams", "concurrency", "optimization",]
+expert_time_estimate_min = 45.0
+junior_time_estimate_min = 120.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-iter2-t09-v2-repair1"
+model = "z-ai/glm-5.1"
+origin = "repair"
+parent_bundle_sha256 = "52ad052445275c2a26d5b4cc3b203b38a884e0ed1f52d843321e006452a92554"
+prompt_sha256 = "bc423c44802b28507fc3e0c6851822dbb7fedff78efd3f36f5df4adb1e85114d"
+shape = "optimize"
+world_sha256 = "9fa649aabd9512b231d342422c20afd9c868fd38d29ef465042a56de100cbab1"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

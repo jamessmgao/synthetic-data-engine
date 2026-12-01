@@ -1,0 +1,50 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/video-pipeline-saga-refund-block"
+description = "Fix a video order saga whose timeout compensation and credit refunds collide on the same billing idempotency key."
+keywords = [ "billing", "idempotency", "python", "saga", "sqlite",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "distributed-systems"
+tags = [ "saga", "idempotency", "sqlite", "python", "billing",]
+expert_time_estimate_min = 20.0
+junior_time_estimate_min = 40.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-w7-l3-new-b-t01-v1-create"
+model = "z-ai/glm-5.1"
+origin = "initial"
+prompt_sha256 = "36986ef38875861d16f13653a546802b241148c4a4c61c2b56536a3247339e59"
+shape = "fix"
+world_sha256 = "8e656dd9839400e61ef4f80be4ef1459a5fdce2b8a84730ab287d1a053f5199e"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

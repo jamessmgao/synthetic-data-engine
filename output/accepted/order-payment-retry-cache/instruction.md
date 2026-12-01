@@ -1,0 +1,3 @@
+Orders are accepted with `create` and processed by `worker`; workers can be killed at any moment and restarted, and clients may retry the same request. We saw an accepted order get stuck after a payment response was lost, even though the gateway showed it captured.
+
+Please fix the service so each request ID is captured at most once, even across restarts, retries, and concurrent requests. Any gateway capture for an accepted order must appear exactly once as a captured ledger entry with the gateway receipt and order amount. If a capture response is lost, a client retry must finish that order as captured. Preserve normal captured and declined handling, duplicate request behavior, and the documented JSON CLI output.

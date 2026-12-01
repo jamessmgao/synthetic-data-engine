@@ -1,0 +1,51 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/feed-cache-stampede"
+description = "Fix cache stampede and tenant contamination in a Python feed service."
+keywords = [ "caching", "concurrency", "feeds", "python",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "performance"
+tags = [ "caching", "concurrency", "python", "feeds",]
+expert_time_estimate_min = 15.0
+junior_time_estimate_min = 30.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-w9-l4-perf-t01-v1-repair1"
+model = "z-ai/glm-5.1"
+origin = "repair"
+parent_bundle_sha256 = "3e90276d2c5bafc3705f8487e6915bf70c9952166ef6a3e819c6e5a215771685"
+prompt_sha256 = "ed91b6ee7b57ffec846220d25a6cb34ac32d813b0dd30a1cf00b14cb8fec4889"
+shape = "optimize"
+world_sha256 = "d4dd8c1958d7889cc4fcb2bab69f08362089a38a4610275d80d478ed4d092902"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

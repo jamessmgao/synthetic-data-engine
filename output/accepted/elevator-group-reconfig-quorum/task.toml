@@ -1,0 +1,51 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/elevator-group-reconfig-quorum"
+description = "Fix a Go elevator group controller so acknowledged calls survive membership changes, compaction, crashes, and recovery."
+keywords = [ "consensus", "distributed-concurrency", "go", "raft", "state-recovery",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "distributed-systems"
+tags = [ "distributed-concurrency", "raft", "consensus", "go", "state-recovery",]
+expert_time_estimate_min = 30.0
+junior_time_estimate_min = 60.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-w5-l2-b-t03-v2-repair1"
+model = "z-ai/glm-5.1"
+origin = "repair"
+parent_bundle_sha256 = "60dd009299eef532ebf8219378cf6c4415f74a0fbcf7562f827d23174f19ce1c"
+prompt_sha256 = "5a22cb016eda33beb1fe3bd2a10227c806a5613ae8194690dadec8172febd635"
+shape = "fix"
+world_sha256 = "a074d667887ca84451e8273f80332a73377e40bb55a3b2990e759768aef9594f"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

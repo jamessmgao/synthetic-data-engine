@@ -1,0 +1,50 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/charge-ledger-retry-credit"
+description = "Fix a SQLite charge ledger service so crash recovery and concurrent retries never credit a wallet more than once for the same charge request."
+keywords = [ "crash-recovery", "database-consistency", "fault-injection", "isolation-anomaly", "sqlite",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "database_consistency"
+tags = [ "database-consistency", "sqlite", "isolation-anomaly", "fault-injection", "crash-recovery",]
+expert_time_estimate_min = 15.0
+junior_time_estimate_min = 35.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-iter2-t08-v2-create"
+model = "z-ai/glm-5.1"
+origin = "initial"
+prompt_sha256 = "ebf6c56961099dbc338b3f8a72b9bd4a3f95ad2a802d81ffa103f231a0561be2"
+shape = "fix"
+world_sha256 = "177ce4132d3b7e40424385fc8ea3c327ac35793ed4b7f732c81fd638aed8757f"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

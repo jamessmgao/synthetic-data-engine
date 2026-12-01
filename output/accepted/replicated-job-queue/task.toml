@@ -1,0 +1,51 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/replicated-job-queue"
+description = "Fix stale reads in a replicated job queue where commit notifications can be delivered to nodes that haven't appended the entry."
+keywords = [ "concurrency", "consensus", "distributed", "go", "raft",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "distributed-systems"
+tags = [ "distributed", "concurrency", "raft", "consensus", "go",]
+expert_time_estimate_min = 15.0
+junior_time_estimate_min = 45.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-w5-l2-b-t04-v3-repair1"
+model = "z-ai/glm-5.1"
+origin = "repair"
+parent_bundle_sha256 = "29bce982f77c992c85d16301d66d1142996885b3db978fdb0038ae8bd8cbf1de"
+prompt_sha256 = "789d50a7be36e77968b309f8058e2138c1611a3d444c5f44bd20b09f5d10ec98"
+shape = "fix"
+world_sha256 = "d1f9c0efffb045eb08abf63bce0893d2e833841cbed3f0bf33eb39cbac5c8041"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

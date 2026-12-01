@@ -1,0 +1,51 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/quota-gateway-wraparound-optimality"
+description = "Fix wraparound quota enforcement and optimality in a Go scheduling planner."
+keywords = [ "algorithm", "go", "optimization", "scheduling",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "algorithmic-constraints"
+tags = [ "go", "algorithm", "scheduling", "optimization",]
+expert_time_estimate_min = 15.0
+junior_time_estimate_min = 40.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-w5-l5-algnew-t05-v2-repair2"
+model = "z-ai/glm-5.1"
+origin = "repair"
+parent_bundle_sha256 = "a5d2ddc1dc83db84ec336bf7061e60db0bffe725b1e52b5858a363c5b514db4c"
+prompt_sha256 = "ad787e2bec3fd7f7d5a312906fdff4753c44d33fb6614e5ebe836061b23c3bd1"
+shape = "fix"
+world_sha256 = "8f495f31908c10ac728c494a94b3ff949b30520766511b49e0cce222f20e20e5"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

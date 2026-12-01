@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
-import { usd } from "@/lib/format";
 import type { LeakReview } from "@/lib/types";
 
 // The leak gate on one bundle (shared/taskformat/leak.py gate_leak): the semantic review's verdict and
@@ -23,7 +22,7 @@ export function LeakReviewPanel({ review, title }: { review: LeakReview; title: 
         <span className="text-xs text-muted-foreground">
           {review.job_type}
           {review.origin ? ` (${review.origin})` : ""} · {review.job_id}
-          {review.adopted ? " · adopted" : ""} · {usd(review.cost_usd)}
+          {review.adopted ? " · adopted" : ""}
         </span>
         {review.raw && (
           <Link

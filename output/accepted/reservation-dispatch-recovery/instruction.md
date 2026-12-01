@@ -1,0 +1,1 @@
+When I run the reservation worker and then the recovery worker, account totals can go wrong after a crash and restart. Please fix the service so that after a worker is killed at any moment and restarted, each account's `used` equals delivered units, `remaining + used` equals capacity, and every delivery is marked done. The worker commands and output format are unchanged.

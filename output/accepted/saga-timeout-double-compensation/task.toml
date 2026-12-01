@@ -1,0 +1,51 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/saga-timeout-double-compensation"
+description = "Fix the saga settlement service so credits never exceed charges and acknowledged deliveries are correctly debited after timeout refund."
+keywords = [ "compensation", "recovery", "saga", "timeout",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "distributed-systems"
+tags = [ "saga", "compensation", "timeout", "recovery",]
+expert_time_estimate_min = 10.0
+junior_time_estimate_min = 30.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-w8-l1-new-t04-v2-repair1"
+model = "z-ai/glm-5.1"
+origin = "repair"
+parent_bundle_sha256 = "83565c092d08cda4d82cb6702fb99f30435669d548eac72969d906ee7ba85201"
+prompt_sha256 = "349dd67287bfb6a2c73221275fee8d07472ae4d2949c40f809d71c90ecf769f6"
+shape = "fix"
+world_sha256 = "9456dc4af243cb70988e43c21982478bc51bec5cd682d3d4091ae492d6cda87d"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

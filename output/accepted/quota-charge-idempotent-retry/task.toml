@@ -1,0 +1,51 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/quota-charge-idempotent-retry"
+description = "Fix quota request retries so each request reserves and delivers exactly once across crashes, retries, and concurrency."
+keywords = [ "consistency", "idempotency", "postgresql", "retries",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "database-consistency"
+tags = [ "postgresql", "idempotency", "retries", "consistency",]
+expert_time_estimate_min = 20.0
+junior_time_estimate_min = 45.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-iter2-t03-v2-revise"
+model = "z-ai/glm-5.1"
+origin = "repair_ambiguity"
+parent_bundle_sha256 = "e484695c3645888e6c7d268ae9c9c0a21d137618c589e88721fc67315bd5e55a"
+prompt_sha256 = "6da6c0d19b6578d9359b657104ccfe8d45fc81140e2ef84697da35f0eb719279"
+shape = "fix"
+world_sha256 = "63070e2bd21d85b583d31c536a4f1bb4c18396403caf199b91d5c24a54b3f3d9"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

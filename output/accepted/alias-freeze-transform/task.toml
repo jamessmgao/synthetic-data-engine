@@ -1,0 +1,51 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/alias-freeze-transform"
+description = "Fix a DSL optimizer that breaks freeze snapshots and scope-aware plain val alias semantics."
+keywords = [ "compilers_parsers", "go", "grammar_fuzzing", "semantics_changing_transform",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "compilers-parsers"
+tags = [ "compilers_parsers", "semantics_changing_transform", "go", "grammar_fuzzing",]
+expert_time_estimate_min = 30.0
+junior_time_estimate_min = 60.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-w1-l5-t02-v3-repair1"
+model = "z-ai/glm-5.1"
+origin = "repair"
+parent_bundle_sha256 = "59dd677b5b727aeb533fe42aee82aebd065697ab7bbe813403ee06dfb3ed1b74"
+prompt_sha256 = "8a40d4f043eb54e8c0ce5d5ac86d5751476847675df8fdd64a4d4fca7cb97091"
+shape = "fix"
+world_sha256 = "2709fcb09c2143a3913e20698eb0db32dccc553998ff9c1c14387bcae29b3b80"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

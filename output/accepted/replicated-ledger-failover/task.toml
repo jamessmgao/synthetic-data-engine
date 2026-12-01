@@ -1,0 +1,50 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/replicated-ledger-failover"
+description = "Fix a replicated Go ledger so acknowledged writes and request-ID deduplication survive node restarts and leader changes."
+keywords = [ "concurrency", "consensus", "distributed-systems", "durability", "go",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "distributed-systems"
+tags = [ "distributed-systems", "go", "consensus", "durability", "concurrency",]
+expert_time_estimate_min = 35.0
+junior_time_estimate_min = 70.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-w1-l3-t05-v1-create"
+model = "z-ai/glm-5.1"
+origin = "initial"
+prompt_sha256 = "629ed8d9921ffcb8b6f3afbb861de0e8eaa2644d70e88de682e43ceb5b27c766"
+shape = "fix"
+world_sha256 = "b0a9ef730db19cd31d7259088a3e22eab1df5b18cf2d344e4af540441cb36e3c"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

@@ -1,0 +1,51 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/matchmaker-durable-queue-optimum"
+description = "Fix a C matchmaker whose durable queue recovery reorders players and reports a wrong optimum total after restart."
+keywords = [ "algorithm", "c", "durable", "planning", "state",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "algorithmic-constraints"
+tags = [ "c", "algorithm", "state", "durable", "planning",]
+expert_time_estimate_min = 20.0
+junior_time_estimate_min = 45.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-w4-l5-algnew-t04-v4-repair1"
+model = "z-ai/glm-5.1"
+origin = "repair"
+parent_bundle_sha256 = "a9e102f5f486d71d5a38d0343cb400a6f1bb08080faa45f88a15779bee8ee746"
+prompt_sha256 = "ed8f0fe565fcb5e2bd0f680e4cef4ff2671708a5edec92beb2bd79541e51d3e8"
+shape = "fix"
+world_sha256 = "1a5cbee2b0e4c8b2a806379c3259b2e8a80bc7c96a083050fb6e311ba09014e6"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

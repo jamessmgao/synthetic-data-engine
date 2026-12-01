@@ -1,0 +1,50 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/order-payment-retry-cache"
+description = "Fix cross-process payment retries so captured orders reconcile exactly once."
+keywords = [ "payments", "python", "retries", "stateful-systems",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "distributed-systems"
+tags = [ "python", "payments", "retries", "stateful-systems",]
+expert_time_estimate_min = 35.0
+junior_time_estimate_min = 75.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-iter2-t07-v1-create"
+model = "z-ai/glm-5.1"
+origin = "initial"
+prompt_sha256 = "745663d2b2fdf34d26d2e48e76e77429bafc57e8bf2894dd0410fa5c5f42c260"
+shape = "fix"
+world_sha256 = "ab2db672fbc143ac690c9bc71c049d811cc17062d0e2234a53c63ac39130ee36"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

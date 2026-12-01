@@ -39,6 +39,7 @@ deploy/make.env
 # Local backup of the S3 artifacts and the Postgres dump (never commit: s3-tfstate holds the DB password)
 .data/
 
-# Runtime output (accepted tasks from the reconciler, prototype runs); only the placeholder is tracked
+# Runtime output (prototype runs, reports); the placeholder and the 46 accepted tasks are tracked
 output/*
 !output/.gitkeep
+!output/accepted/

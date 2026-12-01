@@ -6,11 +6,11 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { OtherScopeNote, scopeQuery, useScope } from "@/components/dev-toggle";
 import { QueryState, Stat } from "@/components/status";
 import { useApi } from "@/lib/api";
-import { pct, usd } from "@/lib/format";
+import { pct } from "@/lib/format";
 import type { Report, TaskSummary, VersionSummary } from "@/lib/types";
 
 // Yield by taxonomy and how tasks reached the band: tasks from /v1/tasks (family, mechanism,
-// per-version origin and pass count), rates and costs from /v1/report.
+// per-version origin and pass count), rates from /v1/report.
 export default function AnalyticsPage() {
   const [scope] = useScope();
   const tasks = useApi<TaskSummary[]>("/v1/tasks");
@@ -106,13 +106,12 @@ function Headline({ tasks, report }: { tasks: TaskSummary[]; report?: Report }) 
   const t = tally(tasks);
   const revised = t.accepted - t.acceptedV1;
   return (
-    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
       <Stat label="Tasks" value={t.tasks} hint={`${t.inFlight} in flight · ${t.cancelled} cancelled`} />
       <Stat label="Yield" value={pct(yieldOf(t))} hint={`${t.accepted} accepted of ${t.accepted + t.rejected} decided`} />
       <Stat label="Accepted" value={t.accepted} hint={`${t.acceptedV1} at v1 · ${revised} after a revision`} />
       <Stat label="Rejected" value={t.rejected} hint={report ? Object.entries(report.rejected).map(([k, v]) => `${v} ${k}`).join(", ") || "none" : undefined} />
       <Stat label="Versions to accept" value={fixed1(mean(t.versionsToAccept))} hint="mean over accepted tasks" />
-      <Stat label="Cost per accepted" value={usd(report?.cost_usd.per_accepted)} hint="all spend ÷ accepted (ledger)" />
     </div>
   );
 }
@@ -138,7 +137,6 @@ function FamilyTable({ tasks, report }: { tasks: TaskSummary[]; report?: Report 
               <TableHead className="text-right" title="Mean accepted version">Versions</TableHead>
               <TableHead className="text-right" title="World mutations across the family's tasks">Mutations</TableHead>
               <TableHead className="text-right" title="Passing share of valid agent runs (report)">Pass rate</TableHead>
-              <TableHead className="text-right" title="Authoring spend per task (report, ledger)">$ / task</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -167,7 +165,6 @@ function FamilyTable({ tasks, report }: { tasks: TaskSummary[]; report?: Report 
                   <TableCell className="text-right tabular-nums">{fixed1(mean(t.versionsToAccept))}</TableCell>
                   <TableCell className="text-right tabular-nums">{t.mutations}</TableCell>
                   <TableCell className="text-right tabular-nums">{pct(b?.pass_rate)}</TableCell>
-                  <TableCell className="text-right tabular-nums">{usd(b?.cost_usd?.authoring_per_task)}</TableCell>
                 </TableRow>
               );
             })}

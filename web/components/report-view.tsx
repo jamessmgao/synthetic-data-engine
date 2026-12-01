@@ -3,23 +3,22 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Stat } from "@/components/status";
-import { duration, pct, usd } from "@/lib/format";
+import { duration, pct } from "@/lib/format";
 import type { Breakdown, Report } from "@/lib/types";
 
-// The batch report (api/service.py:_summary): yield, cost, the pass-count histogram, and per-family rates.
+// The batch report (api/service.py:_summary): yield, the pass-count histogram, and per-family rates.
 export function ReportView({ report: r }: { report: Report }) {
   const rejected = Object.values(r.rejected).reduce((a, b) => a + b, 0);
   const hist = Object.entries(r.pass_count_histogram);
   const max = Math.max(1, ...hist.map(([, n]) => n));
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
         <Stat label="Learnable rate" value={pct(r.yield.learnable_rate)} hint={`${r.accepted_total} of ${r.candidates - r.in_progress - r.cancelled} finished`} />
         <Stat label="Accepted" value={r.accepted_total} hint={`${r.accepted_v1} at v1`} />
         <Stat label="Rejected" value={rejected} hint={Object.entries(r.rejected).map(([k, v]) => `${v} ${k}`).join(", ") || "none"} />
         <Stat label="In progress" value={r.in_progress} hint={`${r.cancelled} cancelled`} />
-        <Stat label="Cost" value={usd(r.cost_usd.total)} hint={`authoring ${usd(r.cost_usd.authoring)} · eval ${usd(r.cost_usd.evaluation)}`} />
-        <Stat label="Wall clock" value={duration(r.wall_clock_s)} hint={`${usd(r.cost_usd.per_accepted)} per accepted`} />
+        <Stat label="Wall clock" value={duration(r.wall_clock_s)} />
       </div>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <Card>

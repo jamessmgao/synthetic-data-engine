@@ -1,0 +1,51 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "synthetic-data-engine/url-shortener-budget-tiebreak"
+description = "Fix the campaign budget optimizer to return the lexicographically smallest optimal allocation."
+keywords = [ "dynamic-programming", "lexicographic", "optimization", "tiebreak",]
+[[task.authors]]
+name = "synthetic-data-engine task pipeline"
+
+[metadata]
+author_name = "synthetic-data-engine task pipeline"
+difficulty = "hard"
+category = "algorithmic-constraints"
+tags = [ "optimization", "dynamic-programming", "tiebreak", "lexicographic",]
+expert_time_estimate_min = 10.0
+junior_time_estimate_min = 25.0
+
+[metadata.generation]
+author_mode = "agent"
+dial = 3
+job_id = "aws-w5-l5-algnew-t03-v1-repair2"
+model = "z-ai/glm-5.1"
+origin = "repair"
+parent_bundle_sha256 = "3456c2eabf16b7d6104f709025745a7790dcdb9a508646a1e27bca23265406c1"
+prompt_sha256 = "892e2398e2f34e5aefe4ff48c68bcd4a91f7995a217d4719d5dd97ea011623ea"
+shape = "fix"
+world_sha256 = "167a4c5d2a95cd783035fa9b524a345d8e3d14c9150fa659f81b272a7ad75256"
+
+[verifier]
+timeout_sec = 900.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]
