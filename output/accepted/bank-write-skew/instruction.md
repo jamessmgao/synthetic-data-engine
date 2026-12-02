@@ -1,3 +1,0 @@
-Settlement withdrawals sometimes return `confirmed` even though `POST /state` then reports a total below its configured floor. Fix the service so `/state` always reports `total_floor.holds: true` after withdrawals, including when several clients submit at once.
-
-It must also continue to report `ledger.holds: true`: each confirmed withdrawal affects only the requested account once, and rejected withdrawals affect no account. Preserve the existing `/app/start.sh`, `POST /withdrawals`, and `POST /state` request and response formats and rejection reasons. If the service is killed and restarted, its confirmed results and reported balances must remain correct.

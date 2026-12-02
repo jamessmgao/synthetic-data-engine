@@ -253,7 +253,8 @@ optimizations as the highest leverage:
 
 **Result:** 0 of the first 16 tasks in band; about 60% of decided tasks at the end (46 accepted of
 77). Why the accepted tasks are hard:
-[docs/AGENT_FAILURE_ANALYSIS.md](docs/AGENT_FAILURE_ANALYSIS.md).
+[docs/AGENT_FAILURE_ANALYSIS.md](docs/AGENT_FAILURE_ANALYSIS.md). Three of the accepted tasks:
+[output/accepted/](output/accepted/INDEX.md).
 
 The full record of what was tried, and what each change did, is in
 [CHANGELOG.md](CHANGELOG.md) and [docs/ITERATION_LOG.md](docs/ITERATION_LOG.md).
@@ -261,6 +262,7 @@ The full record of what was tried, and what each change did, is in
 ## Docs
 
 **Start here**
+- [output/accepted/](output/accepted/INDEX.md): three of the 46 accepted tasks, each with its `verdict.md`: its versions and world mutations, every agent run, and why the failed runs failed.
 - [CHANGELOG.md](CHANGELOG.md): every change, with commits.
 
 **Design**

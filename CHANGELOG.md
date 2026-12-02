@@ -36,6 +36,9 @@ commits in this repository.
   name and the `sde` prefix are unchanged.
 - **System design sketch.** The README embeds `docs/diagrams/system-architecture.png`, and its
   opening says what the platform produces.
+- **Accepted tasks.** `output/accepted/` holds three of the 46 accepted tasks, each
+  with its `verdict.md`: the versions and world mutations, every agent run, and why the failed
+  runs failed.
 - **docs/archive/ is deleted.** The early analyses, the plans, the first design spec, the
   goals checklist and the demo list are gone from the tree. References to them in docs and
   comments were removed.
@@ -46,6 +49,9 @@ commits in this repository.
 
 **Tradeoffs**
 - Older entries below still name files that were in docs/archive/; none of them exists now.
+- The bundles in `output/accepted/` use the repo's current names (task org, author, `sde_*`
+  scaffold modules), so they differ from the accepted bytes by those renames. They were not
+  re-run.
 
 ## 2026-11-24, 12 PM PST: layout tidy: leftovers deleted, deploy tooling in one place, real packages
 

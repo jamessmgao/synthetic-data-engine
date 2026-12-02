@@ -1,1 +1,0 @@
-The /eval endpoint on port 8080 sometimes returns the wrong output. It must always produce exactly the same output as `/app/world` with the same program as a file argument. Equivalent programs must receive the same ETag, and submitting one after the other must report X-Cache: HIT. After the service is killed and restarted, a fresh request must not return a stale cached result.

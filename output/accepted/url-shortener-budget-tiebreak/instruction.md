@@ -1,1 +1,0 @@
-python3 /app/check_allocation.py currently reports failures. After the fix it must pass for every valid set of campaigns and budget. POST /api/optimize must always return an allocation using exactly the requested budget units. GET /api/campaigns must list campaigns in the order they were added.

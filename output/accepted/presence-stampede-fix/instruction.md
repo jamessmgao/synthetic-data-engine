@@ -1,1 +1,0 @@
-Our presence service is too slow under concurrent load: /stats sometimes reports worst_ms above 300ms. Please make every /presence request complete within 300ms, even while clients are querying at the same time. Each response must still contain only users from the requesting tenant; tenants that share a room name must never see each other’s users.

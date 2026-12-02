@@ -1,1 +1,0 @@
-When I run `sqlplanner FILE`, every malformed statement must be reported as a parse error (e.g. `statement N: parse error: …`). A SELECT that references a catalog table must always return that table's rows. A valid WITH statement must still correctly shadow a same-named catalog table within its own query.
